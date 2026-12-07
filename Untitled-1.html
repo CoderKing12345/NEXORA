@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXORA - A digital universe for learning, creativity, chess and productivity.">
+<title>NEXORA | Rijul Bimali</title>
+
+<style>
+:root {
+ --bg:#080b16;
+ --card:#121a2d;
+ --text:#f4f5ff;
+ --muted:#9ba6bf;
+ --accent:#947cff;
+ --cyan:#40dfcb;
+ --border:rgba(255,255,255,.1);
+}
+.light {
+ --bg:#f5f6ff;
+ --card:#fff;
+ --text:#171a2c;
+ --muted:#69728a;
+ --border:rgba(0,0,0,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
+ transition:.3s;
+}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font:inherit}
+.container{width:min(1100px,90%);margin:auto}
+
+nav{
+ height:75px;padding:0 5%;
+ display:flex;align-items:center;justify-content:space-between;
+ position:sticky;top:0;z-index:10;
+ background:var(--bg);border-bottom:1px solid var(--border);
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:25px;align-items:center}
+.links a{color:var(--muted);font-size:14px}
+.links a:hover{color:var(--cyan)}
+.navbutton{
+ background:var(--card);color:var(--text);
+ border:1px solid var(--border);padding:10px 14px;
+ border-radius:10px;
+}
+.menu{display:none}
+
+.hero{
+ min-height:570px;display:flex;align-items:center;
+ position:relative;overflow:hidden;
+}
+.hero:after{
+ content:"";position:absolute;right:-100px;top:50px;
+ width:450px;height:450px;border-radius:50%;
+ background:var(--accent);filter:blur(150px);opacity:.2;
+}
+.hero-content{position:relative;z-index:1;padding:80px 0;max-width:720px}
+.tag{
+ color:var(--cyan);border:1px solid var(--border);
+ padding:9px 15px;border-radius:30px;
+ display:inline-block;font-size:12px;letter-spacing:2px;
+ margin-bottom:25px;
+}
+.hero h1{
+ font-size:clamp(45px,8vw,82px);
+ letter-spacing:-3px;line-height:1.1;
+ margin-bottom:22px;
+}
+.gradient{
+ background:linear-gradient(90deg,#a28cff,#39dcca);
+ -webkit-background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);line-height:1.8;font-size:17px}
+.actions{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}
+.primary,.secondary{
+ padding:15px 22px;border-radius:11px;font-weight:bold;
+ display:inline-block;transition:.2s;
+}
+.primary{background:var(--accent);color:white}
+.secondary{background:var(--card);border:1px solid var(--border)}
+.primary:hover,.secondary:hover{transform:translateY(-4px)}
+
+section{padding:75px 0}
+.label{color:var(--cyan);font-size:12px;letter-spacing:3px;margin-bottom:12px}
+.heading{font-size:35px;margin-bottom:13px}
+.description{color:var(--muted);line-height:1.7;margin-bottom:30px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+ background:var(--card);border:1px solid var(--border);
+ padding:27px;border-radius:18px;transition:.3s;
+}
+.card:hover{transform:translateY(-6px);border-color:var(--accent)}
+.icon{font-size:34px;margin-bottom:20px}
+.card h3{font-size:20px;margin-bottom:12px}
+.card p{font-size:14px;color:var(--muted);line-height:1.8}
+.card a{
+ display:inline-block;margin-top:20px;
+ color:var(--cyan);font-size:12px;font-weight:bold;
+}
+
+.about{
+ display:grid;grid-template-columns:1fr 1fr;gap:30px;
+ align-items:center;
+}
+.about-panel{
+ padding:35px;background:var(--card);
+ border:1px solid var(--border);border-radius:20px;
+}
+.about-panel h3{font-size:25px;margin-bottom:15px}
+.about-panel p{color:var(--muted);line-height:1.9}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}
+.stat{text-align:center;padding:23px;background:var(--card);border:1px solid var(--border);border-radius:15px}
+.stat strong{display:block;font-size:30px;color:var(--accent)}
+.stat span{font-size:11px;color:var(--muted)}
+
+.timerbox{
+ max-width:580px;margin:auto;padding:35px 20px;
+ border-radius:22px;background:var(--card);
+ border:1px solid var(--border);text-align:center;
+}
+.timer{font-size:65px;font-weight:bold;margin:25px}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.controls button,.quote button,.add{
+ background:var(--accent);color:white;
+ border:0;padding:12px 20px;border-radius:10px;
+}
+.controls .reset{background:#414962}
+.smallnote{font-size:13px;color:var(--muted);margin-top:18px}
+
+.taskarea{max-width:650px;margin:auto}
+.taskinput{display:flex;gap:10px;margin:25px 0}
+.taskinput input{
+ flex:1;min-width:0;padding:14px;border-radius:10px;
+ border:1px solid var(--border);
+ background:var(--card);color:var(--text);
+}
+#tasks{list-style:none}
+#tasks li{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;padding:14px;margin-bottom:10px;
+ border:1px solid var(--border);border-radius:12px;
+ background:var(--card);
+}
+.taskleft{display:flex;gap:10px;align-items:center;overflow-wrap:anywhere}
+.done span{text-decoration:line-through;color:var(--muted)}
+.delete{background:none;border:0;color:#ff7272;font-size:20px}
+.quote{
+ text-align:center;padding:40px 20px;
+ background:var(--card);border:1px solid var(--border);
+ border-radius:20px;
+}
+.quote h3{font-size:25px;margin:20px 0}
+.quote p{color:var(--muted)}
+.quote button{margin-top:20px}
+
+footer{
+ padding:45px 15px;text-align:center;
+ border-top:1px solid var(--border);
+ color:var(--muted);font-size:13px;line-height:2;
+}
+footer strong{color:var(--text)}
+footer a{color:var(--cyan)}
+footer .logo{margin-bottom:12px;color:var(--text)}
+
+@media(max-width:750px){
+ .links{
+ display:none;position:absolute;top:75px;left:0;width:100%;
+ background:var(--bg);padding:25px;flex-direction:column;
+ border-bottom:1px solid var(--border);
+ }
+ .links.show{display:flex}
+ .menu{display:inline-block}
+ .grid{grid-template-columns:1fr}
+ .about{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr}
+ .hero{min-height:500px}
+ section{padding:55px 0}
+ .timer{font-size:52px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <a class="logo" href="#home">NEX<span>ORA.</span></a>
+ <div class="links" id="links">
+  <a href="#home">Home</a>
+  <a href="#explore">Explore</a>
+  <a href="#about">About</a>
+  <a href="#focus">Focus</a>
+  <a href="#contact">Contact</a>
+ </div>
+ <div style="display:flex;gap:9px">
+  <button class="navbutton" onclick="theme()">🌙</button>
+  <button class="navbutton menu" onclick="menu()">☰</button>
+ </div>
+</nav>
+
+<main>
+<section class="container hero" id="home">
+ <div class="hero-content">
+  <div class="tag">✦ WELCOME TO NEXORA</div>
+  <h1>Think bigger.<br>Create <span class="gradient">anything.</span></h1>
+  <p>
+   A digital universe for curious minds. Explore technology,
+   improve your skills, challenge yourself and turn your
+   imagination into reality.
+  </p>
+  <div class="actions">
+   <a href="#explore" class="primary">Explore Now ↗</a>
+   <a href="#about" class="secondary">Discover NEXORA</a>
+  </div>
+ </div>
+</section>
+
+<section id="explore">
+ <div class="container">
+  <div class="label">EXPLORE THE UNIVERSE</div>
+  <h2 class="heading">Discover your possibilities.</h2>
+  <p class="description">Everything starts with curiosity.</p>
+
+  <div class="grid">
+   <div class="card">
+    <div class="icon">♟️</div>
+    <h3>Chess Arena</h3>
+    <p>Enter the world of chess. Challenge your mind, improve your strategy and enjoy the game.</p>
+    <a href="https://coderking12345.github.io/Chess-arena/" target="_blank" rel="noopener">VISIT CHESS ARENA ↗</a>
+   </div>
+
+   <div class="card">
+    <div class="icon">💻</div>
+    <h3>Code & Create</h3>
+    <p>Discover web development and learn HTML, CSS and JavaScript through practical projects.</p>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">LEARN HTML ↗</a>
+   </div>
+
+   <div class="card">
+    <div class="icon">📚</div>
+    <h3>Knowledge Hub</h3>
+    <p>Explore mathematics, science, technology and interesting knowledge from around the world.</p>
+    <a href="https://www.khanacademy.org/" target="_blank" rel="noopener">START LEARNING ↗</a>
+   </div>
+
+   <div class="card">
+    <div class="icon">🎯</div>
+    <h3>Goal Tracker</h3>
+    <p>Write your goals, track your progress and celebrate your achievements.</p>
+    <a href="#tasks">MANAGE GOALS ↗</a>
+   </div>
+
+   <div class="card">
+    <div class="icon">🚀</div>
+    <h3>Creative Space</h3>
+    <p>Think differently, experiment with ideas and build projects that inspire you.</p>
+    <a href="#about">DISCOVER MORE ↗</a>
+   </div>
+
+   <div class="card">
+    <div class="icon">⏳</div>
+    <h3>Focus Zone</h3>
+    <p>Concentrate on your work with a simple productivity timer.</p>
+    <a href="#focus">START FOCUSING ↗</a>
+   </div>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><strong>∞</strong><span>THINGS TO DISCOVER</span></div>
+   <div class="stat"><strong>24/7</strong><span>ROOM TO LEARN</span></div>
+   <div class="stat"><strong>01</strong><span>PLACE TO BEGIN</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="container about">
+  <div>
+   <div class="label">ABOUT THE PROJECT</div>
+   <h2 class="heading">Built for curious minds.</h2>
+   <p class="description">
+    NEXORA is a personal digital project created to bring
+    learning, creativity, productivity and entertainment
+    together in one place.
+   </p>
+   <a href="#contact" class="primary">Meet the Publisher ↗</a>
+  </div>
+  <div class="about-panel">
+   <div class="icon">🌌</div>
+   <h3>Explore without limits.</h3>
+   <p>
+    Every new skill starts with a question.
+    Every great project starts with an idea.
+    NEXORA is your space to explore both.
+   </p>
+  </div>
+ </div>
+</section>
+
+<section id="focus">
+ <div class="container">
+  <div class="label" style="text-align:center">PRODUCTIVITY</div>
+  <h2 class="heading" style="text-align:center">Enter focus mode.</h2>
+  <p class="description" style="text-align:center">25 minutes. One goal. Full concentration.</p>
+
+  <div class="timerbox">
+   <div style="color:var(--cyan);letter-spacing:3px">FOCUS SESSION</div>
+   <div class="timer" id="timer">25:00</div>
+   <div class="controls">
+    <button onclick="start()">▶ Start</button>
+    <button class="reset" onclick="pause()">Ⅱ Pause</button>
+    <button class="reset" onclick="reset()">↻ Reset</button>
+   </div>
+   <p class="smallnote" id="timerNote">Your next achievement starts now.</p>
+  </div>
+ </div>
+</section>
+
+<section id="tasks">
+ <div class="container taskarea">
+  <div class="label">PERSONAL PLANNER</div>
+  <h2 class="heading">Make things happen.</h2>
+  <p class="description">Add your tasks and complete them one by one.</p>
+  <div class="taskinput">
+   <input id="taskInput" placeholder="Write a task..." maxlength="150">
+   <button class="add" onclick="addTask()">+ Add</button>
+  </div>
+  <ul id="tasksList"></ul>
+  <p id="progress" class="smallnote"></p>
+ </div>
+</section>
+
+<section>
+ <div class="container quote">
+  <div class="label">DAILY INSPIRATION</div>
+  <h3 id="quote">Every expert was once a beginner.</h3>
+  <p id="author">— Unknown</p>
+  <button onclick="newQuote()">New inspiration ✨</button>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container" style="text-align:center">
+  <div class="label">GET IN TOUCH</div>
+  <h2 class="heading">Have an idea? Let's connect.</h2>
+  <p class="description">For questions, suggestions and feedback:</p>
+  <a class="primary" href="mailto:bimalirijul@gmail.com">✉ Contact Publisher</a>
+  <p style="margin-top:20px;color:var(--muted)">bimalirijul@gmail.com</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="logo">NEX<span>ORA.</span></div>
+ <p>Dream. Discover. Create. Repeat.</p>
+ <p style="margin-top:17px"><strong>Publisher:</strong> Rijul Bimali</p>
+ <p><strong>Contact:</strong>
+ <a href="mailto:bimalirijul@gmail.com">bimalirijul@gmail.com</a></p>
+ <p style="margin-top:15px">© <span id="year"></span> NEXORA. All rights reserved.</p>
+ <p>Designed and developed by Rijul Bimali.</p>
+</footer>
+
+<script>
+// THEME
+function theme(){
+ document.body.classList.toggle("light");
+ document.querySelector('[onclick="theme()"]').textContent =
+ document.body.classList.contains("light")?"☀️":"🌙";
+}
+
+// MOBILE MENU
+function menu(){
+ document.getElementById("links").classList.toggle("show");
+}
+document.querySelectorAll(".links a").forEach(a=>{
+ a.addEventListener("click",()=>{
+  document.getElementById("links").classList.remove("show");
+ });
+});
+
+// TIMER
+let seconds=1500;
+let interval=null;
+
+function update(){
+ document.getElementById("timer").textContent=
+ String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+ String(seconds%60).padStart(2,"0");
+}
+function start(){
+ if(interval!==null)return;
+ document.getElementById("timerNote").textContent="Stay focused. You've got this!";
+ interval=setInterval(()=>{
+  if(seconds>0){
+   seconds--;
+   update();
+  }else{
+   pause();
+   document.getElementById("timerNote").textContent="🎉 Focus session completed!";
+   alert("Well done! Your focus session is complete.");
+  }
+ },1000);
+}
+function pause(){
+ clearInterval(interval);
+ interval=null;
+}
+function reset(){
+ pause();
+ seconds=1500;
+ update();
+ document.getElementById("timerNote").textContent="Your next achievement starts now.";
+}
+
+// TASKS
+let tasks=JSON.parse(localStorage.getItem("nexoraTasks")||"[]");
+
+function save(){
+ localStorage.setItem("nexoraTasks",JSON.stringify(tasks));
+ render();
+}
+function addTask(){
+ const input=document.getElementById("taskInput");
+ const value=input.value.trim();
+ if(!value){input.focus();return;}
+ tasks.push({text:value,done:false});
+ input.value="";
+ save();
+}
+function render(){
+ const list=document.getElementById("tasksList");
+ list.innerHTML="";
+
+ if(!tasks.length){
+  const empty=document.createElement("li");
+  empty.className="smallnote";
+  empty.textContent="No tasks yet. Add your first goal!";
+  list.appendChild(empty);
+ }
+
+ tasks.forEach((task,i)=>{
+  const li=document.createElement("li");
+  li.className=task.done?"done":"";
+
+  const label=document.createElement("label");
+  label.className="taskleft";
+
+  const checkbox=document.createElement("input");
+  checkbox.type="checkbox";
+  checkbox.checked=task.done;
+  checkbox.addEventListener("change",()=>{
+   tasks[i].done=!tasks[i].done;
+   save();
+  });
+
+  const span=document.createElement("span");
+  span.textContent=task.text;
+  label.append(checkbox,span);
+
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="×";
+  del.setAttribute("aria-label","Delete task");
+  del.addEventListener("click",()=>{
+   tasks.splice(i,1);
+   save();
+  });
+
+  li.append(label,del);
+  list.appendChild(li);
+ });
+
+ const completed=tasks.filter(t=>t.done).length;
+ document.getElementById("progress").textContent=
+ completed+" of "+tasks.length+" tasks completed";
+}
+
+document.getElementById("taskInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")addTask();
+});
+
+// QUOTES
+const quotes=[
+ ["Every expert was once a beginner.","— Unknown"],
+ ["Great things begin with small steps.","— NEXORA"],
+ ["The secret of getting ahead is getting started.","— Mark Twain"],
+ ["Believe in progress, not perfection.","— NEXORA"],
+ ["Your future starts with what you do today.","— Unknown"],
+ ["Dream big. Start small. Act now.","— NEXORA"]
+];
+
+function newQuote(){
+ const q=quotes[Math.floor(Math.random()*quotes.length)];
+ document.getElementById("quote").textContent=q[0];
+ document.getElementById("author").textContent=q[1];
+}
+
+// INITIALIZE
+document.getElementById("year").textContent=new Date().getFullYear();
+update();
+render();
+</script>
+
+</body>
+</html>
